@@ -6,6 +6,18 @@
   "output": "CMakeFiles/Jumpy-Bird.dir/src/main.cpp.o"
 },
 {
+  "directory": "/home/azilcoff/Programming/Projects/Jumpy-Bird/build",
+  "command": "/usr/bin/c++ -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -I/home/azilcoff/Programming/Projects/Jumpy-Bird/include -I/home/azilcoff/Programming/Projects/Jumpy-Bird/raylib/src -g -std=gnu++20 -o CMakeFiles/Jumpy-Bird.dir/src/player.cpp.o -c /home/azilcoff/Programming/Projects/Jumpy-Bird/src/player.cpp",
+  "file": "/home/azilcoff/Programming/Projects/Jumpy-Bird/src/player.cpp",
+  "output": "CMakeFiles/Jumpy-Bird.dir/src/player.cpp.o"
+},
+{
+  "directory": "/home/azilcoff/Programming/Projects/Jumpy-Bird/build",
+  "command": "/usr/bin/c++ -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -I/home/azilcoff/Programming/Projects/Jumpy-Bird/include -I/home/azilcoff/Programming/Projects/Jumpy-Bird/raylib/src -g -std=gnu++20 -o CMakeFiles/Jumpy-Bird.dir/src/pipe.cpp.o -c /home/azilcoff/Programming/Projects/Jumpy-Bird/src/pipe.cpp",
+  "file": "/home/azilcoff/Programming/Projects/Jumpy-Bird/src/pipe.cpp",
+  "output": "CMakeFiles/Jumpy-Bird.dir/src/pipe.cpp.o"
+},
+{
   "directory": "/home/azilcoff/Programming/Projects/Jumpy-Bird/build/raylib/raylib",
   "command": "/usr/bin/cc -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_GLFW_X11 -I/home/azilcoff/Programming/Projects/Jumpy-Bird/raylib/src -isystem /home/azilcoff/Programming/Projects/Jumpy-Bird/raylib/src/external/glfw/include -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -g -std=gnu99 -o CMakeFiles/raylib.dir/rcore.c.o -c /home/azilcoff/Programming/Projects/Jumpy-Bird/raylib/src/rcore.c",
   "file": "/home/azilcoff/Programming/Projects/Jumpy-Bird/raylib/src/rcore.c",

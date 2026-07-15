@@ -9,6 +9,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/azilcoff/Programming/Projects/Jumpy-Bird/src/main.cpp" "CMakeFiles/Jumpy-Bird.dir/src/main.cpp.o" "gcc" "CMakeFiles/Jumpy-Bird.dir/src/main.cpp.o.d"
+  "/home/azilcoff/Programming/Projects/Jumpy-Bird/src/pipe.cpp" "CMakeFiles/Jumpy-Bird.dir/src/pipe.cpp.o" "gcc" "CMakeFiles/Jumpy-Bird.dir/src/pipe.cpp.o.d"
+  "/home/azilcoff/Programming/Projects/Jumpy-Bird/src/player.cpp" "CMakeFiles/Jumpy-Bird.dir/src/player.cpp.o" "gcc" "CMakeFiles/Jumpy-Bird.dir/src/player.cpp.o.d"
   "" "Jumpy-Bird" "gcc" "CMakeFiles/Jumpy-Bird.dir/link.d"
   )
 

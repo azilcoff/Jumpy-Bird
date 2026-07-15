@@ -3,6 +3,8 @@ Jumpy-Bird: \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o \
   CMakeFiles/Jumpy-Bird.dir/src/main.cpp.o \
+  CMakeFiles/Jumpy-Bird.dir/src/player.cpp.o \
+  CMakeFiles/Jumpy-Bird.dir/src/pipe.cpp.o \
   raylib/raylib/libraylib.a \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libpthread.a \
   /usr/lib64/libOpenGL.so \
@@ -77,6 +79,10 @@ Jumpy-Bird: \
 /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o:
 
 CMakeFiles/Jumpy-Bird.dir/src/main.cpp.o:
+
+CMakeFiles/Jumpy-Bird.dir/src/player.cpp.o:
+
+CMakeFiles/Jumpy-Bird.dir/src/pipe.cpp.o:
 
 raylib/raylib/libraylib.a:
 
