@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/azilcoff/Programming/Projects/Jumpy-Bird/build/cmake_install.cmake",
+		"/home/azilcoff/Programming/Projects/Jumpy-Bird/build/raylib/cmake_install.cmake",
+		"/home/azilcoff/Programming/Projects/Jumpy-Bird/build/raylib/raylib/cmake_install.cmake",
+		"/home/azilcoff/Programming/Projects/Jumpy-Bird/build/raylib/raylib/external/glfw/cmake_install.cmake",
+		"/home/azilcoff/Programming/Projects/Jumpy-Bird/build/raylib/raylib/external/glfw/src/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
