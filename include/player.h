@@ -7,10 +7,12 @@ class Player
 public:
   Player();
 
-  void Update(bool* game_over);
+  void Reset();
+  void Update();
   void Draw() const;
 
-  const Vector2 GetPos() const;
+  const Rectangle GetHitbox() const;
+  const Vector2 GetPosition() const;
 
   ~Player();
 

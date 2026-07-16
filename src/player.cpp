@@ -18,6 +18,14 @@ Player::Player()
   texture = LoadTexture("../resources/textures/player.png");
 }
 
+void Player::Reset()
+{
+  position = { GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f };
+  hitbox = { position.x + 4.0f - HALF_SIZE, position.y + 12.0f - HALF_SIZE, 48.0, 36.0f }; // Subtract HALF_SIZE so offset the position to top left instead of the center since it's origin is set to its center
+  velocity = { horizontal_speed, 5.0f };
+  camera.target = position;
+}
+
 void Player::Draw() const
 {
   BeginMode2D(camera);
@@ -29,10 +37,10 @@ void Player::Draw() const
     0.0f,
     WHITE
   );
-  //DrawRectangleRec(hitbox, RED);
+  //DrawRectangleRec(hitbox, { 255, 0, 0, 255 });
 }
 
-void Player::Update(bool* game_over)
+void Player::Update()
 {
   if (IsWindowResized()){
     camera.offset = { GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f };
@@ -47,7 +55,12 @@ void Player::Update(bool* game_over)
   camera.target.x = position.x;
 }
 
-const Vector2 Player::GetPos() const
+const Rectangle Player::GetHitbox() const
+{
+  return hitbox;
+}
+
+const Vector2 Player::GetPosition() const
 {
   return position;
 }
