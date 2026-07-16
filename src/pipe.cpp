@@ -13,10 +13,7 @@ void Pipe::Draw() const
 
 void Pipe::Update(const Rectangle& player_hitbox, bool* const game_over)
 {
-  Rectangle pipe_top = { gap_pos.x, 0.0f, WIDTH, gap_pos.y };
-  Rectangle pipe_bottom = { gap_pos.x, gap_pos.y + gap_height, WIDTH, static_cast<float>(GetScreenHeight()) };
-
-  if (CheckCollisionRecs(player_hitbox, pipe_top) || CheckCollisionRecs(player_hitbox, pipe_bottom))
+  if ((player_hitbox.y + player_hitbox.height <= 0.0f && (player_hitbox.x + player_hitbox.width >= gap_pos.x && player_hitbox.x <= gap_pos.x + WIDTH)) || (CheckCollisionRecs(player_hitbox, { gap_pos.x, 0.0f, WIDTH, gap_pos.y }) || CheckCollisionRecs(player_hitbox, { gap_pos.x, gap_pos.y + gap_height, WIDTH, static_cast<float>(GetScreenHeight()) })))
   {
     *game_over = true;
   }

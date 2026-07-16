@@ -1,6 +1,7 @@
 #include <vector>
 #include <cstddef>
-#include <iostream>
+#include <cstdint>
+#include <cstdio>
 #include "raylib.h"
 #include "player.h"
 #include "pipe.h"
@@ -10,44 +11,55 @@ int main()
   SetConfigFlags(FLAG_WINDOW_RESIZABLE);
   SetTargetFPS(60);
   InitWindow(1100, 840, "Jumpy Bird");
-  MaximizeWindow();
+  ToggleFullscreen();
 
   Font font = GetFontDefault();
 
   Player player;
   std::vector<Pipe> pipes{};
   int pipe_counter = 0;
+  int score_counter = 0;
   int pipe_interval = GetRandomValue(60, 120);
+  std::uint32_t score = 0;
   bool game_over = false;
 
   while (!WindowShouldClose()){
     if (IsKeyPressed(KEY_F11)){
       ToggleFullscreen();
     }
+    const Vector2 window_dimensions = { static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight()) };
     if (game_over){
-      if (IsKeyPressed(KEY_R)){
+      if (IsKeyPressed(KEY_SPACE)){
         game_over = false;
+        score = 0;
         pipes.clear();
         player.Reset();
       }
     }
     else{
       player.Update();
-      const Rectangle player_pos = player.GetHitbox();
+      const Rectangle player_hitbox = player.GetHitbox();
       ++pipe_counter;
       if (pipe_counter >= pipe_interval){
-        pipes.push_back(Pipe({ player.GetPosition().x + GetScreenWidth() + Pipe::WIDTH + 40.0f, GetScreenHeight() / 2.0f + (static_cast<float>(GetRandomValue(90, 180)) * (GetRandomValue(0, 1) == 1 ? -1 : 1))}, static_cast<float>(GetRandomValue(150, 190))));
+        pipes.push_back(Pipe({ player.GetPosition().x + window_dimensions.x + Pipe::WIDTH + 40.0f, window_dimensions.y / 2.0f + (static_cast<float>(GetRandomValue(90, 180)) * (GetRandomValue(0, 1) == 1 ? -1 : 1))}, static_cast<float>(GetRandomValue(150, 190))));
         pipe_interval = GetRandomValue(60, 120);
         pipe_counter = 0;
       }
+      ++score_counter;
+      if (score_counter >= 60){
+        score += 50;
+        score_counter = 0;
+      }
+      if (player_hitbox.y >= window_dimensions.y){
+        game_over = true;
+      }
       for (std::size_t i = 0; i < pipes.size(); i++){
         auto pipe = pipes.at(i);
-        if (pipe.gap_pos.x + Pipe::WIDTH <= player_pos.x - GetScreenWidth() / 2.0f){
+        if (pipe.gap_pos.x + Pipe::WIDTH <= player_hitbox.x - window_dimensions.x / 2.0f){
           pipes.erase(pipes.begin() + i);
           --i;
-          std::cout << "Removed" << '\n';
         }
-        else pipe.Update(player_pos, &game_over);
+        else pipe.Update(player_hitbox, &game_over);
       }
     }
 
@@ -58,12 +70,17 @@ int main()
         pipe.Draw();
       }
       EndMode2D();
+
+      char score_text[32];
+      std::sprintf(score_text, "Score: %u", score);
+      DrawText(score_text, 0, 0, 64, WHITE);
+
       if (game_over){
-        const char* text =
+        const char* game_over_text =
         "          Game Over\n"
-        "Press Esc to exit or R to retry";
-        const Vector2 text_dimensions = MeasureTextEx(font, text, 82, 5);
-        DrawText(text, GetScreenWidth() / 2.0f - text_dimensions.x / 2.0f, GetScreenHeight() / 2.0f - text_dimensions.y / 2.0f, 82, { 255, 0, 0, 255 });
+        "Press Esc to exit or Space to retry";
+        const Vector2 game_over_text_dimensions = MeasureTextEx(font, game_over_text, 76, 5);
+        DrawText(game_over_text, window_dimensions.x / 2.0f - game_over_text_dimensions.x / 2.0f, window_dimensions.y / 2.0f - game_over_text_dimensions.y / 2.0f, 82, { 255, 0, 0, 255 });
       }
     EndDrawing();
   }
