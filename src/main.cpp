@@ -17,7 +17,7 @@ int main()
   ToggleFullscreen();
 
   if (!FileExists("../resources/data/high_score.dat")){
-    SaveFileData("../resources/data/high_score.dat", 0, 0);
+    SaveFileText("../resources/data/high_score.dat", "0");
   }
 
   Font font = GetFontDefault();
