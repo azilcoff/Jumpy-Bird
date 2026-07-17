@@ -1,4 +1,5 @@
 build/
 .cache/
+resources/data/*
 compile_commands.json
 TODO.md

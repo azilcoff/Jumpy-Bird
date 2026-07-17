@@ -48,7 +48,6 @@ void Player::Update()
   }
   if (IsKeyPressed(KEY_SPACE)){
     velocity.y = -10.0f;
-    PlaySound(jump_sound);
   }
 
   velocity.y += 0.5f;
@@ -69,6 +68,5 @@ const Vector2 Player::GetPosition() const
 
 Player::~Player()
 {
-  UnloadSound(jump_sound);
   UnloadTexture(texture);
 }

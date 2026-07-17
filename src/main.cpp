@@ -1,4 +1,5 @@
 #include <vector>
+#include <string>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
@@ -15,6 +16,10 @@ int main()
   SetWindowIcon(icon);
   ToggleFullscreen();
 
+  if (!FileExists("../resources/data/high_score.dat")){
+    SaveFileData("../resources/data/high_score.dat", 0, 0);
+  }
+
   Font font = GetFontDefault();
 
   Player player;
@@ -23,6 +28,8 @@ int main()
   int score_counter = 0;
   int pipe_interval = GetRandomValue(60, 120);
   std::uint32_t score = 0;
+  std::uint32_t high_score = 0;
+  bool first_game_over = true;
   bool game_over = false;
 
   while (!WindowShouldClose()){
@@ -31,11 +38,26 @@ int main()
     }
     const Vector2 window_dimensions = { static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight()) };
     if (game_over){
+      if (first_game_over){
+        const char* high_score_file_path = "../resources/data/high_score.dat";
+        char* file_text = LoadFileText(high_score_file_path);
+        high_score = static_cast<std::uint32_t>(std::stoul(file_text));
+        if (score > high_score){
+          high_score = score;
+          char text[11];
+          std::sprintf(text, "%u", score);
+          text[10] = '\0';
+          SaveFileText(high_score_file_path, text);
+        }
+        UnloadFileText(file_text);
+        first_game_over = false;
+      }
       if (IsKeyPressed(KEY_SPACE)){
         game_over = false;
         score = 0;
         pipes.clear();
         player.Reset();
+        first_game_over = true;
       }
     }
     else{
@@ -78,9 +100,14 @@ int main()
       DrawText(score_text, 0, 0, 64, WHITE);
 
       if (game_over){
-        const char* game_over_text =
-        "              Game Over\n"
-        "Press Esc to exit or Space to retry";
+        char game_over_text[128];
+        std::sprintf(
+        game_over_text,
+        "     Game Over, High score: %u\n"
+        "Press Esc to exit or Space to retry",
+        high_score
+        );
+        ;
         const Vector2 game_over_text_dimensions = MeasureTextEx(font, game_over_text, 76, 5);
         DrawText(game_over_text, window_dimensions.x / 2.0f - game_over_text_dimensions.x / 2.0f, window_dimensions.y / 2.0f - game_over_text_dimensions.y / 2.0f, 76, { 255, 0, 0, 255 });
       }
