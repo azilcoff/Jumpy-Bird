@@ -20,6 +20,7 @@ public:
   static constexpr float HALF_SIZE = SIZE / 2.0f;
 private:
   Texture2D texture;
+  Sound jump_sound;
   Camera2D camera;
   Rectangle hitbox;
   Vector2 position;

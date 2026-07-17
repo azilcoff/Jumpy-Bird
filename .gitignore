@@ -1,5 +1,4 @@
 build/
 .cache/
 compile_commands.json
-release.sh
-release.tar.xz
+TODO.md

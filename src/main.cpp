@@ -11,6 +11,8 @@ int main()
   SetConfigFlags(FLAG_WINDOW_RESIZABLE);
   SetTargetFPS(60);
   InitWindow(1100, 840, "Jumpy Bird");
+  Image icon = LoadImage("../resources/icons/icon_48x48.png");
+  SetWindowIcon(icon);
   ToggleFullscreen();
 
   Font font = GetFontDefault();
@@ -77,14 +79,15 @@ int main()
 
       if (game_over){
         const char* game_over_text =
-        "          Game Over\n"
+        "              Game Over\n"
         "Press Esc to exit or Space to retry";
         const Vector2 game_over_text_dimensions = MeasureTextEx(font, game_over_text, 76, 5);
-        DrawText(game_over_text, window_dimensions.x / 2.0f - game_over_text_dimensions.x / 2.0f, window_dimensions.y / 2.0f - game_over_text_dimensions.y / 2.0f, 82, { 255, 0, 0, 255 });
+        DrawText(game_over_text, window_dimensions.x / 2.0f - game_over_text_dimensions.x / 2.0f, window_dimensions.y / 2.0f - game_over_text_dimensions.y / 2.0f, 76, { 255, 0, 0, 255 });
       }
     EndDrawing();
   }
 
+  UnloadImage(icon);
   UnloadFont(font);
   CloseWindow();
   return 0;
