@@ -17,6 +17,8 @@ int main()
   ToggleFullscreen();
 
   if (!FileExists("../resources/data/high_score.dat")){
+    if (!DirectoryExists("../resources/data"))
+      MakeDirectory("../resources/data");
     SaveFileText("../resources/data/high_score.dat", "0");
   }
 
